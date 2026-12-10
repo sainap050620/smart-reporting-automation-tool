@@ -29,7 +29,9 @@ let
             {"substation_id", Int64.Type},
             {"event_type_id", Int64.Type},
             {"feed_in_mw", Int64.Type},
-            {"curtailed_mw", Int64.Type}
+            {"curtailed_mw", Int64.Type},
+            {"energy_mwh", Int64.Type},
+            {"curtailed_mwh", Int64.Type}
         },
         "en-US"
     )

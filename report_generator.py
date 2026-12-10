@@ -2,7 +2,7 @@ import os
 import argparse
 from datetime import datetime
 import pandas as pd
-from data.sample_generator import generate_sample_logs
+from data.redispatch_log import build_event_log
 
 class GridReportAutomation:
     """
@@ -15,7 +15,7 @@ class GridReportAutomation:
 
     def load_and_validate_logs(self) -> pd.DataFrame:
         if not os.path.exists(self.log_path):
-            generate_sample_logs()
+            build_event_log(out_path=self.log_path)
         df = pd.read_csv(self.log_path)
         required = {"timestamp", "substation", "event_type", "severity", "curtailed_mw"}
         missing = required - set(df.columns)
@@ -27,8 +27,13 @@ class GridReportAutomation:
         total_events = len(df)
         critical_events = int((df["severity"] == "CRITICAL").sum())
         warning_events = int((df["severity"] == "WARNING").sum())
-        total_curtailment_mwh = round(df["curtailed_mw"].sum() * 0.5, 2)
-        top_stressed_substation = df[df["severity"] != "INFO"]["substation"].mode()[0]
+        if "curtailed_mwh" in df.columns:  # real logs carry the measured energy of each measure
+            total_curtailment_mwh = round(float(df["curtailed_mwh"].sum()), 2)
+        else:  # plain power logs: assume 30-minute samples
+            total_curtailment_mwh = round(df["curtailed_mw"].sum() * 0.5, 2)
+        # market purchases on the exchange are not a physical facility, so they cannot be a bottleneck
+        stressed = df[(df["severity"] != "INFO") & ~df["substation"].str.startswith("Exchange")]
+        top_stressed_substation = stressed["substation"].mode()[0]
 
         return {
             "total_events": total_events,
@@ -60,8 +65,8 @@ class GridReportAutomation:
         return (
             f"- **Grid Stability Index:** Recorded {kpis['critical_events']} CRITICAL grid congestion incidents "
             f"and {kpis['warning_events']} stability warnings across monitored corridors.\n"
-            f"- **Redispatch Volume:** Total dynamic curtailment reached {kpis['total_curtailment_mwh']:,} MWh "
-            f"to safeguard transmission line limits against sudden renewable feed-in surges.\n"
+            f"- **Redispatch Volume:** Total down-regulation (curtailment) reached {kpis['total_curtailment_mwh']:,} MWh "
+            f"to safeguard transmission line limits.\n"
             f"- **Bottleneck Area:** Substation node `{kpis['top_stressed_substation']}` experienced highest "
             f"redispatch pressure, requiring prioritized capacity allocation and Phase-Shifter Transformer adjustments."
         )
@@ -94,7 +99,7 @@ class GridReportAutomation:
             f"| **Total Monitored Incidents** | {kpis['total_events']} | Events |",
             f"| **Critical Alarm Thresholds** | {kpis['critical_events']} | Alarms |",
             f"| **Warning Thresholds** | {kpis['warning_events']} | Alarms |",
-            f"| **Curtailed Renewable Power** | {kpis['total_curtailment_mwh']:,} | MWh |",
+            f"| **Curtailed Power (Down-Regulation)** | {kpis['total_curtailment_mwh']:,} | MWh |",
             f"| **Most Stressed Substation** | `{kpis['top_stressed_substation']}` | Facility |",
             "",
             "---",

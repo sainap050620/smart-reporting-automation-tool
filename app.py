@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from data.sample_generator import generate_sample_logs
+from data.redispatch_log import build_event_log
 from report_generator import GridReportAutomation
 
 st.set_page_config(

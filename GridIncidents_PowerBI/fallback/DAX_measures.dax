@@ -20,11 +20,11 @@ Critical Share % =
 
 // 2 Energy
 Curtailed Energy MWh =
-    SUM(fact_events[curtailed_mw]) * 0.5
+    SUM(fact_events[curtailed_mwh])
 
 // 2 Energy
 Feed-In Energy MWh =
-    SUM(fact_events[feed_in_mw]) * 0.5
+    SUM(fact_events[energy_mwh])
 
 // 2 Energy
 Curtailment % =
@@ -37,7 +37,7 @@ Most Stressed Substation =
     VAR Leader =
         TOPN(
             1,
-            FILTER(Ranked, [@Stressed] > 0),
+            FILTER(Ranked, [@Stressed] > 0 && LEFT(dim_substation[substation], 8) <> "Exchange"),
             [@Stressed], DESC,
             dim_substation[substation], ASC
         )

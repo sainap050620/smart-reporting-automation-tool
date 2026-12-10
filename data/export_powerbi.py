@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from data.sample_generator import generate_sample_logs
+from data.redispatch_log import build_event_log
 
 OUTPUT = Path("data/processed")
 SEVERITY_RANK = {"CRITICAL": 1, "WARNING": 2, "INFO": 3}
@@ -27,12 +27,13 @@ def build_star_schema(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
     fact = fact.merge(substations, on="substation").merge(event_types, on=["event_type", "severity"])
     fact = fact.sort_values("event_id")[[
         "event_id", "timestamp", "substation_id", "event_type_id", "feed_in_mw", "curtailed_mw",
+        "energy_mwh", "curtailed_mwh",
     ]]
     return {"dim_substation": substations, "dim_event_type": event_types, "fact_events": fact}
 
 
 def export() -> None:
-    tables = build_star_schema(generate_sample_logs())
+    tables = build_star_schema(build_event_log())
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(OUTPUT / f"{name}.csv", index=False, lineterminator="\n")
