@@ -1,36 +1,36 @@
 # ⚡ Grid Operations & Redispatch 2.0 Incident Briefing
-**Generated At:** 2026-10-31 14:09:00  
+**Generated At:** 2026-12-10 10:26:17  
 **Status:** ACTION REQUIRED
 
 ---
 
 ## 1. Executive Operations Summary
-- **Grid Stability Index:** Recorded 25 CRITICAL grid congestion incidents and 17 stability warnings across monitored corridors.
-- **Redispatch Volume:** Total dynamic curtailment reached 6,262.0 MWh to safeguard transmission line limits against sudden renewable feed-in surges.
-- **Bottleneck Area:** Substation node `Wahle` experienced highest redispatch pressure, requiring prioritized capacity allocation and Phase-Shifter Transformer adjustments.
+- **Grid Stability Index:** Recorded 1506 CRITICAL grid congestion incidents and 4257 stability warnings across monitored corridors.
+- **Redispatch Volume:** Total down-regulation (curtailment) reached 4,057,470.0 MWh to safeguard transmission line limits.
+- **Bottleneck Area:** Substation node `Rheinhafen-Dampfkraftwerk Karlsruhe Block 8` experienced highest redispatch pressure, requiring prioritized capacity allocation and Phase-Shifter Transformer adjustments.
 
 ---
 
 ## 2. Key Telemetry Indicators
 | Metric | Recorded Value | Unit |
 | :--- | :--- | :--- |
-| **Total Monitored Incidents** | 50 | Events |
-| **Critical Alarm Thresholds** | 25 | Alarms |
-| **Warning Thresholds** | 17 | Alarms |
-| **Curtailed Renewable Power** | 6,262.0 | MWh |
-| **Most Stressed Substation** | `Wahle` | Facility |
+| **Total Monitored Incidents** | 6053 | Events |
+| **Critical Alarm Thresholds** | 1506 | Alarms |
+| **Warning Thresholds** | 4257 | Alarms |
+| **Curtailed Power (Down-Regulation)** | 4,057,470.0 | MWh |
+| **Most Stressed Substation** | `Rheinhafen-Dampfkraftwerk Karlsruhe Block 8` | Facility |
 
 ---
 
 ## 3. High-Priority Event Log Excerpt
 ```text
-| timestamp           | substation   | event_type               |   curtailed_mw |
-|:--------------------|:-------------|:-------------------------|---------------:|
-| 2026-03-20 00:30:00 | Wahle        | Redispatch 2.0 Requested |            150 |
-| 2026-03-20 01:30:00 | Dörpen-West  | Thermal Overload         |            660 |
-| 2026-03-20 03:00:00 | Wahle        | Thermal Overload         |            340 |
-| 2026-03-20 04:00:00 | Mecklar      | Redispatch 2.0 Requested |             82 |
-| 2026-03-20 05:30:00 | Hamburg-Nord | Thermal Overload         |            140 |
+| timestamp           | substation                                  | event_type                           |   curtailed_mw |
+|:--------------------|:--------------------------------------------|:-------------------------------------|---------------:|
+| 2020-01-02 02:00:00 | Boxberg,Jänschwalde                         | Current-driven redispatch (reduce)   |            318 |
+| 2020-01-02 17:00:00 | Staudinger 5                                | Current-driven redispatch (increase) |              0 |
+| 2020-01-02 17:00:00 | Rheinhafen-Dampfkraftwerk Karlsruhe Block 8 | Current-driven redispatch (increase) |              0 |
+| 2020-01-03 02:00:00 | Grohnde                                     | Current-driven redispatch (reduce)   |            245 |
+| 2020-01-03 02:15:00 | Kraftwerk Mainz Wiesbaden                   | Current-driven redispatch (increase) |              0 |
 ```
 
 ---

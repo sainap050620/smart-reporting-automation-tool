@@ -1,6 +1,226 @@
 substation_id,substation
-1,Dörpen-West
-2,Grafenrheinfeld
-3,Hamburg-Nord
-4,Mecklar
-5,Wahle
+1,Ahrensfelde A (KapRes)
+2,Ahrensfelde B (KapRes)
+3,Ahrensfelde C (KapRes)
+4,Ahrensfelde D (KapRes)
+5,BASF KW-Park
+6,BASF-GESAMTEINSPEISG
+7,BERGKAMEN_A
+8,BEXBACH_1
+9,Bergkamen
+10,Boxberg
+11,Boxberg (Standort)
+12,"Boxberg, Jänschwalde, Schwarze Pumpe"
+13,"Boxberg, Schwarze Pumpe"
+14,"Boxberg,Jänschwalde"
+15,"Boxberg,Jänschwalde,Lippendorf (EnBW),Schwarze Pumpe"
+16,"Boxberg,Jänschwalde,Lippendorf (LEAG),Lippendorf (EnBW),Schwarze Pumpe"
+17,"Boxberg,Jänschwalde,Lippendorf (LEAG),Moorburg,Schwarze Pumpe"
+18,"Boxberg,Jänschwalde,Lippendorf (LEAG),Schwarze Pumpe"
+19,"Boxberg,Jänschwalde,Moorburg,Rostock,Schwarze Pumpe"
+20,"Boxberg,Jänschwalde,Moorburg,Schwarze Pumpe"
+21,"Boxberg,Jänschwalde,Rostock,Schwarze Pumpe"
+22,"Boxberg,Jänschwalde,Schkopau"
+23,"Boxberg,Jänschwalde,Schkopau,Schwarze Pumpe"
+24,"Boxberg,Jänschwalde,Schwarze Pumpe"
+25,"Boxberg,Lippendorf (LEAG)"
+26,"Boxberg,Lippendorf (LEAG),Schwarze Pumpe"
+27,"Boxberg,Moorburg,Schkopau"
+28,"Boxberg,Schwarze Pumpe"
+29,Bremen 15
+30,Bremen 6
+31,Bremen GKB
+32,Brokdorf
+33,"Börse,Schwarze Pumpe"
+34,D4_SWSW_ANT_RWE
+35,Duisburg_HKW_3
+36,EMSLAND_DTB0
+37,EMSLAND_DTC0
+38,EMSLAND_GTB1
+39,EMSLAND_GTB2
+40,EMSLAND_GTC2
+41,Emsland
+42,Emsland Block B
+43,Emsland Block C
+44,Emsland Block D
+45,Emsland KKE
+46,EnDK KW-Pool
+47,Erzhausen 1
+48,Erzhausen 2
+49,Erzhausen 3
+50,Erzhausen 4
+51,Exchange (market-based)
+52,Farge
+53,Frankfurt West 4
+54,GERSTEINW_DTF2
+55,GERSTEINW_DTG2
+56,GERSTEINW_GTF1
+57,GERSTEINW_GTG1
+58,GTKW-DA-GT11
+59,GTKW-DA-GT12
+60,Gebersdorf 1
+61,Gebersdorf 2
+62,Gersteinwerk
+63,Goldisthal
+64,Goldisthal (Standort)
+65,"Goldisthal,Börse"
+66,Grohnde
+67,Grosskraftwerk Mannheim
+68,Grosskraftwerk Mannheim AG
+69,Grosskraftwerk Mannheim Block 7
+70,HAMMUENTROP_10
+71,HAMMUENTROP_20
+72,HERNE_4
+73,Hamm Uentrop
+74,Heizkraftwerk Altbach/Deizisau Block 2
+75,Heizkraftwerk Altbach/Deizisau GT A
+76,Heizkraftwerk Altbach/Deizisau GT B
+77,Heizkraftwerk Altbach/Deizisau GT C
+78,Heizkraftwerk Altbach/Deizisau GT E
+79,Heizkraftwerk Heilbronn Block 7
+80,"Heizkraftwerk Stuttgart-Münster GT 16,17,18"
+81,Herne
+82,Heyden
+83,IBBENBUEREN_B
+84,Ibbenbüren
+85,Irsching 4
+86,Irsching 5
+87,Isar 2 (SWM)
+88,Isar 2 (Uniper)
+89,Jänschwalde
+90,Jänschwalde (Standort)
+91,"Jänschwalde,Börse,Schkopau"
+92,"Jänschwalde,Lippendorf (LEAG)"
+93,"Jänschwalde,Lippendorf (LEAG),Moorburg"
+94,"Jänschwalde,Moorburg"
+95,"Jänschwalde,Rostock"
+96,"Jänschwalde,Schkopau,Schwarze Pumpe"
+97,"Jänschwalde,Schwarze Pumpe"
+98,KMW_KW2_DT
+99,KMW_KW3
+100,KNAPSACK_20
+101,KNAPSACK_DT10
+102,KNAPSACK_GT11
+103,KNAPSACK_GT12
+104,KWNIEHL
+105,Kernkraftwerk Neckarwestheim Block 2
+106,Knapsack
+107,Knapsack 1
+108,Knapsack Block 10
+109,Kraftwerk Mainz Wiesbaden
+110,Kraftwerk Walheim GT D
+111,LAUSWARD_GUDF
+112,Leitzach 1 M11
+113,Lippendorf (EnBW)
+114,Lippendorf (LEAG)
+115,"Lippendorf (LEAG),Lippendorf (EnBW)"
+116,"Lippendorf (LEAG),Lippendorf (EnBW),Moorburg"
+117,"Lippendorf (LEAG),Moorburg"
+118,"Lippendorf (LEAG),Schkopau"
+119,"Lippendorf (LEAG),Schwarze Pumpe"
+120,Lippendorf EnBW
+121,Lippendorf VE
+122,Markersbach
+123,Markesbach
+124,Mehrum
+125,Moorburg
+126,Moorburg (Standort)
+127,"Moorburg,Rostock"
+128,"Moorburg,Schkopau"
+129,München Süd DT 60
+130,München Süd GT 2
+131,NEURATH_B
+132,NEURATH_D
+133,NEURATH_E
+134,NEURATH_F
+135,NEURATH_G
+136,NIEDERAUSSEM_C
+137,NIEDERAUSSEM_D
+138,NIEDERAUSSEM_G
+139,NIEDERAUSSEM_H
+140,NIEDERAUSSEM_K
+141,NIEHL-31-GUD
+142,Netzreservekraftwerk Bexbach
+143,Netzreservekraftwerk Darmstadt
+144,Netzreservekraftwerk KMW 2
+145,Netzreservekraftwerk UPM Schongau
+146,Netzreservekraftwerk Weiher
+147,Neurath
+148,Niederaußem
+149,Pumpspeicherwerk Glems
+150,Pumpspeicherwerk Schluchseegruppe Häusern/Waldshut/Witznau RZ TNG
+151,Pumpspeicherwerk Schluchseegruppe RZ TNG
+152,Pumpspeicherwerk Säckingen RZ TNG
+153,Pumpspeicherwerk Wehr RZ TNG
+154,ReserveKW Ingolstadt 3
+155,ReserveKW Irsching 3
+156,ReserveKW Irsching 4
+157,ReserveKW Irsching 5
+158,ReserveKW Staudinger 4
+159,Reservekraftwerk Altbach/Deizisau Block 1
+160,Reservekraftwerk Heizkraftwerk Altbach/Deizisau Block 1
+161,Reservekraftwerk Ingolstadt 3
+162,Reservekraftwerk Ingolstadt 4
+163,Reservekraftwerk Irsching 3
+164,Reservekraftwerk Irsching 4
+165,Reservekraftwerk Irsching 5
+166,Reservekraftwerk Marbach DT 3
+167,Reservekraftwerk Marbach GT 2
+168,Reservekraftwerk Marbach GT 3
+169,Reservekraftwerk Rheinhafen-Dampfkraftwerk Karlsruhe Block 4
+170,Reservekraftwerk Staudinger 4
+171,Reservekraftwerk Walheim Block 1
+172,Reservekraftwerk Walheim Block 2
+173,Rheinhafen-Dampfkraftwerk Karlsruhe Block 7
+174,Rheinhafen-Dampfkraftwerk Karlsruhe Block 8
+175,Rostock
+176,Rostock Kohlekraftwerk
+177,SCHOLVEN_B
+178,SCHOLVEN_C
+179,STUMMHAFEN_10
+180,SW München KW-Pool
+181,Schkopau
+182,Schkopau VE
+183,Scholven
+184,Schwarze Pumpe
+185,Schwarze Pumpe (Standort)
+186,Silz 1 (TIWAG)
+187,Silz 2 (Uniper)
+188,Staudinger 5
+189,Stummhafen
+190,Thyrow A (KapRes)
+191,Thyrow B (KapRes)
+192,Thyrow C (KapRes)
+193,Thyrow D (KapRes)
+194,Thyrow E (KapRes)
+195,TransnetBW
+196,UPMSchongau
+197,VIANDEN_10
+198,VIANDEN_11
+199,VOELKLINGEN_HKV
+200,VOELKLINGEN_MKV
+201,Vianden
+202,Vorarlberger Illwerke AG
+203,Vorarlberger Ilwerke
+204,Völklingen HKV
+205,Völklingen MKV
+206,WALSUM_10
+207,WALSUM_9
+208,WEIHER_C
+209,WEISWEILERVGT_H3
+210,WEISWEILER_E
+211,WEISWEILER_F
+212,WEISWEILER_G
+213,WEISWEILER_H
+214,WEISWEILER_VGTG3
+215,WESTFALEN_E
+216,Waldeck 1
+217,Waldeck 5
+218,Waldeck 6
+219,Walsum
+220,Weisweiler
+221,Westfalen
+222,Wilhelmshaven (ENGIE)
+223,Wilhelmshaven (Uniper)
+224,Zolling 5
+225,diverse

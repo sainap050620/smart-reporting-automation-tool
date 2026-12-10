@@ -2,7 +2,7 @@
 
 A Power BI rebuild of the Streamlit portal in this repo, on a star schema
 (`fact_events` + `dim_substation`, `dim_event_type`) exported by `python -m data.export_powerbi`.
-The event log is **synthetic** (50 events at 30-minute intervals).
+The event log is **real** (6,053 TSO redispatch measures from 2020, netztransparenz.de); only the severity is derived.
 
 | Layer | What it contains |
 |---|---|
@@ -22,7 +22,7 @@ The optional LLM summary and the Markdown download are not part of the Power BI 
 2. Open `Grid_Incidents.pbip`.
 3. A PBIP stores no data, so click **Refresh**. When asked how to connect to
    `raw.githubusercontent.com`, choose **Anonymous**. The default address reads the files on the `main` branch.
-   If Power BI then asks for **privacy levels**, choose **Public** (the data is public and synthetic)
+   If Power BI then asks for **privacy levels**, choose **Public** (the data is public)
    and click **Save**.
 4. To load local files instead: Home, Transform data, Manage parameters, set `DataBaseUrl`
    to the full path of `data\\processed` in your clone.
@@ -34,18 +34,24 @@ then paste the measures from `DAX_measures.dax`.
 
 ## Expected figures (no filters)
 
-**50** events, **25** critical, **17** warnings, curtailed energy **6,262.0 MWh** (**19.0%** of feed-in),
-status **ACTION REQUIRED**, most stressed substation **Wahle**.
+**6,053** events, **1,506** critical, **4,257** warnings, curtailed energy **4,057,470.0 MWh** (**49.2%** of the
+total redispatch energy), status **ACTION REQUIRED**, most stressed substation
+**Rheinhafen-Dampfkraftwerk Karlsruhe Block 8**. The "substation" is the affected plant, and the market-based
+`Exchange` entry is skipped when ranking. "Feed-In Energy MWh" is the total energy of all measures.
 
-| Substation | Events | Critical | Warnings | Curtailed MWh | Curtailment % |
+| Substation (plant) | Events | Critical | Warnings | Curtailed MWh | Curtailment % |
 |---|---|---|---|---|---|
-| Hamburg-Nord | 11 | 7 | 3 | 1,648.0 | 22.0% |
-| Wahle | 12 | 8 | 3 | 1,580.0 | 20.3% |
-| Grafenrheinfeld | 10 | 3 | 6 | 1,437.5 | 21.1% |
-| Mecklar | 9 | 4 | 3 | 842.5 | 15.1% |
-| Dörpen-West | 8 | 3 | 2 | 754.0 | 14.5% |
+| Rheinhafen-Dampfkraftwerk Karlsruhe Block 8 | 297 | 163 | 134 | 0 | 0.0% |
+| Brokdorf | 260 | 93 | 167 | 390,394 | 100.0% |
+| Rheinhafen-Dampfkraftwerk Karlsruhe Block 7 | 259 | 126 | 133 | 15 | 0.0% |
+| Staudinger 5 | 253 | 75 | 178 | 0 | 0.0% |
+| Vorarlberger Illwerke AG | 238 | 38 | 200 | 1,421 | 2.4% |
 
 All six data-quality checks should show PASS.
+
+> These figures come from the real 2020 data and were computed with pandas. The Verification
+> section and screenshots below predate the switch from synthetic data and have not been re-run
+> in Power BI Desktop. The model also gained two columns, `energy_mwh` and `curtailed_mwh`.
 
 ## Verification
 

@@ -26,12 +26,12 @@ table fact_events
 		displayFolder: 1 Events
 		lineageTag: 3b75afe2-8be6-5ea9-a333-dc1f0d60427a
 
-	measure 'Curtailed Energy MWh' = SUM(fact_events[curtailed_mw]) * 0.5
+	measure 'Curtailed Energy MWh' = SUM(fact_events[curtailed_mwh])
 		formatString: #,0.0
 		displayFolder: 2 Energy
 		lineageTag: 2a37d5f8-07c4-5a43-b199-ac17286baf9e
 
-	measure 'Feed-In Energy MWh' = SUM(fact_events[feed_in_mw]) * 0.5
+	measure 'Feed-In Energy MWh' = SUM(fact_events[energy_mwh])
 		formatString: #,0.0
 		displayFolder: 2 Energy
 		lineageTag: 52fd9aef-0113-50a7-a2ff-347b40235645
@@ -47,7 +47,7 @@ table fact_events
 			VAR Leader =
 				TOPN(
 					1,
-					FILTER(Ranked, [@Stressed] > 0),
+					FILTER(Ranked, [@Stressed] > 0 && LEFT(dim_substation[substation], 8) <> "Exchange"),
 					[@Stressed], DESC,
 					dim_substation[substation], ASC
 				)
@@ -125,6 +125,20 @@ table fact_events
 		summarizeBy: none
 		sourceColumn: curtailed_mw
 
+	column energy_mwh
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7c1e2b54-3f0a-5d6e-9a41-0b8d5e2f1a01
+		summarizeBy: none
+		sourceColumn: energy_mwh
+
+	column curtailed_mwh
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7c1e2b54-3f0a-5d6e-9a41-0b8d5e2f1a02
+		summarizeBy: none
+		sourceColumn: curtailed_mwh
+
 	partition fact_events = m
 		mode: import
 		source =
@@ -138,7 +152,9 @@ table fact_events
 							{"substation_id", Int64.Type},
 							{"event_type_id", Int64.Type},
 							{"feed_in_mw", Int64.Type},
-							{"curtailed_mw", Int64.Type}
+							{"curtailed_mw", Int64.Type},
+							{"energy_mwh", Int64.Type},
+							{"curtailed_mwh", Int64.Type}
 						},
 						"en-US"
 					)

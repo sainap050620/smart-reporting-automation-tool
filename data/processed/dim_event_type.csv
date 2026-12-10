@@ -1,6 +1,17 @@
 event_type_id,event_type,severity,severity_rank
-1,Nominal Operation,INFO,3
-2,Redispatch 2.0 Requested,CRITICAL,1
-3,Thermal Overload,CRITICAL,1
-4,Voltage Fluctuation,WARNING,2
-5,Wind Feed-In Surge,WARNING,2
+1,Current- and voltage-driven redispatch (increase),WARNING,2
+2,Current- and voltage-driven redispatch (reduce),WARNING,2
+3,Current-driven redispatch (increase),WARNING,2
+4,Current-driven redispatch (increase),CRITICAL,1
+5,Current-driven redispatch (reduce),CRITICAL,1
+6,Current-driven redispatch (reduce),WARNING,2
+7,Function test (capacity reserve) (increase),INFO,3
+8,Function test (capacity reserve) (reduce),INFO,3
+9,Test run (capacity reserve) (increase),INFO,3
+10,Test run (capacity reserve) (reduce),INFO,3
+11,Test start (grid reserve) (increase),INFO,3
+12,Test start (grid reserve) (reduce),INFO,3
+13,Voltage-driven redispatch (increase),CRITICAL,1
+14,Voltage-driven redispatch (increase),WARNING,2
+15,Voltage-driven redispatch (reduce),CRITICAL,1
+16,Voltage-driven redispatch (reduce),WARNING,2
