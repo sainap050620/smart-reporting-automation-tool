@@ -59,6 +59,16 @@ Open `Grid_Incidents.pbip` in Power BI Desktop and click **Refresh**. See the
 [Power BI guide](GridIncidents_PowerBI/README.md) for setup, expected figures and all report pages.
 The committed CSVs in `data/processed/` can be rebuilt with `python -m data.export_powerbi`.
 
+## 📚 Dataset
+
+| | |
+|---|---|
+| **Name** | "Redispatch Export 2013-2020", the redispatch, reserve-test and countertrade measures ordered by the four German TSOs (50Hertz, Amprion, TenneT, TransnetBW) |
+| **Source** | [netztransparenz.de, Redispatch](https://www.netztransparenz.de/en/Ancillary-Services/System-operations/Redispatch) |
+| **Period used** | 1 Jan to 31 Dec 2020: 6,053 events after the exclusions described under Data above |
+| **Terms** | Published openly by the TSOs; check netztransparenz.de for their current terms of use before reusing it |
+| **In this repo** | `data/raw/redispatch_2020.csv` (the extract) and `data/processed/` (Power BI tables). Severity is derived by a rule. |
+
 ## 🚀 Quickstart
 
 ```bash
