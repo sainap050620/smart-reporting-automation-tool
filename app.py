@@ -28,10 +28,10 @@ st.markdown("---")
 left_col, right_col = st.columns([1, 1])
 
 with left_col:
-    st.subheader("Substation Incident Distribution")
-    sub_counts = df["substation"].value_counts().reset_index()
+    st.subheader("Top 15 Plants by Incident Count")
+    sub_counts = df["substation"].value_counts().head(15).reset_index()
     sub_counts.columns = ["Substation", "Event Count"]
-    st.bar_chart(data=sub_counts, x="Substation", y="Event Count")
+    st.bar_chart(data=sub_counts, x="Substation", y="Event Count", sort="-Event Count")
 
 with right_col:
     st.subheader("Executive Operations Summary")
